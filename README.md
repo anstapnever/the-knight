@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/made_with-Opus_5.6-D97757?style=for-the-badge" alt="Made with Opus 5.6">
-  <img src="https://img.shields.io/badge/3D_models-Tripo-c9962f?style=for-the-badge" alt="3D models: Tripo">
-  <img src="https://img.shields.io/badge/three.js-r170-1f3f3a?style=for-the-badge&logo=threedotjs&logoColor=white" alt="three.js r170">
-  <img src="https://img.shields.io/badge/coins-467,000-8a6a1c?style=for-the-badge" alt="467,000 coins">
+  <img src="docs/badges/opus.svg" alt="Made with Opus 5.6">
+  <img src="docs/badges/tripo.svg" alt="3D models: Tripo">
+  <img src="docs/badges/three.svg" alt="three.js r170">
+  <img src="docs/badges/coins.svg" alt="467,000 coins">
 </p>
 
 <p align="center">
