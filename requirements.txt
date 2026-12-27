@@ -1,0 +1,8 @@
+numpy
+scipy
+numba
+opencv-python
+scikit-image
+pillow
+playwright
+matplotlib

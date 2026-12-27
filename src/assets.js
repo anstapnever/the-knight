@@ -1,0 +1,8 @@
+// Tripo models: binary meshes + jpg textures. loadModel(name) -> {geo, mat}; everything is cached.
+import * as THREE from 'three';
+const G = {}, M = {}, T = {}; export const pending = [];
+const TL = new THREE.TextureLoader();
+export async function geo(name) { return G[name] ||= (async () => { const b = await (await fetch(`./models/${name}.bin`)).arrayBuffer(), h = new Uint32Array(b, 0, 2), n = h[0], m = h[1]; const g = new THREE.BufferGeometry(); let o = 8; const f = (k) => { const a = new Float32Array(b, o, n * k); o += n * k * 4; return new THREE.BufferAttribute(a, k); }; g.setAttribute('position', f(3)); g.setAttribute('normal', f(3)); g.setAttribute('uv', f(2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, m), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g; })(); }
+export async function tex(name, k) { return T[name + k] ||= (async () => { const t = await TL.loadAsync(`./models/${name}_${k}.jpg`); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = k === 'c' ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; })(); }
+export async function mat(name, o = {}) { const key = name + JSON.stringify(o); return M[key] ||= (async () => { const [c, r, n] = await Promise.all([tex(name, 'c'), tex(name, 'r'), tex(name, 'n')]); return new THREE.MeshStandardMaterial({ map: c, roughnessMap: r, metalnessMap: r, normalMap: n, roughness: 1, metalness: 1, ...o }); })(); }
+export async function model(name, o) { const [g, m] = await Promise.all([geo(name), mat(name, o)]); const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; x.name = name; return x; }

@@ -1,0 +1,17 @@
+glb/*.glb
+models/
+src/cave/bin/
+src/gold/*.bin
+frames/
+out/
+tmp/
+audio/cache/
+audio/stems/
+audio/cues.json
+audio/*.wav
+audio/*.png
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
